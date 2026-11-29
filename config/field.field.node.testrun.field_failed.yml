@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_failed
+    - node.type.testrun
+id: node.testrun.field_failed
+field_name: field_failed
+entity_type: node
+bundle: testrun
+label: Failed
+description: 'Scenarios that failed.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

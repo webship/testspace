@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies: {  }
+name: 'Test plan'
+type: testplan
+description: 'What is tested for a project or a release, and how.'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

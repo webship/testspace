@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_scenario
+    - node.type.defect
+id: node.defect.field_scenario
+field_name: field_scenario
+entity_type: node
+bundle: defect
+label: Scenario
+description: 'The scenario that failed.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,69 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 9875c55d-1bf0-5861-9541-3ec897bd051a
+  bundle: testrun
+  default_langcode: en
+  depends:
+    c4cd4c2a-93a4-5b00-ade7-2aafed616d1e: node
+    25f768ab-c22a-5e88-bc64-9d4e92237e17: node
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'Customer portal 1.5.0: nightly run 212'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null
+  body:
+    -
+      value: '<p>Three scenarios failed:</p><ul><li><strong>Sign in with an expired one-time code</strong>: the page says "Wrong code", the scenario expects "This code has expired".</li><li><strong>Send a support request with a 12 MB attachment</strong>: the upload is refused without a message.</li><li><strong>Invoices keep their filter on page 2</strong>: the filter is lost after paging.</li></ul>'
+      format: content_format
+      summary: ''
+  field_failed:
+    -
+      value: 3
+  field_passed:
+    -
+      value: 45
+  field_ranon:
+    -
+      value: 'Staging, the nightly pipeline'
+  field_release:
+    -
+      entity: c4cd4c2a-93a4-5b00-ade7-2aafed616d1e
+  field_report:
+    -
+      uri: 'https://reports.example.com/customer-portal/nightly/2026-11-28/index.html'
+      title: 'webship-js report'
+      options: {  }
+  field_result:
+    -
+      value: failed
+  field_rundate:
+    -
+      value: '2026-11-28T22:00:00'
+  field_skipped:
+    -
+      value: 1
+  field_testplan:
+    -
+      entity: 25f768ab-c22a-5e88-bc64-9d4e92237e17

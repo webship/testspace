@@ -1,0 +1,54 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: e3d30331-8b70-5652-96d1-d2f48b016fb3
+  bundle: release
+  default_langcode: en
+  depends:
+    6a5dd90d-76b9-5871-8068-dbd97a53a2fd: node
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'Mobile app 2.0.0'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null
+  body:
+    -
+      value: '<ul><li>A new home screen with the order tracker.</li><li>Notifications when an order ships.</li></ul>'
+      format: content_format
+      summary: ''
+  field_branch:
+    -
+      value: main
+  field_project:
+    -
+      entity: 6a5dd90d-76b9-5871-8068-dbd97a53a2fd
+  field_releasedate:
+    -
+      value: '2027-01-19'
+  field_releasestatus:
+    -
+      value: planned
+  field_version:
+    -
+      value: 2.0.0

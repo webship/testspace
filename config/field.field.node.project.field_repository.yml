@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_repository
+    - node.type.project
+  module:
+    - link
+id: node.project.field_repository
+field_name: field_repository
+entity_type: node
+bundle: project
+label: Repository
+description: 'Where the code lives.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 17
+field_type: link

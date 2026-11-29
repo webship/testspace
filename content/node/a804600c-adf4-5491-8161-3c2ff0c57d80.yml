@@ -1,0 +1,54 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: a804600c-adf4-5491-8161-3c2ff0c57d80
+  bundle: release
+  default_langcode: en
+  depends:
+    57975573-aabb-5180-ad9f-340ebe5fe288: node
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'Customer portal 1.4.0'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null
+  body:
+    -
+      value: '<ul><li>Invoices can be downloaded as PDF.</li><li>The order tracker shows the carrier and the expected day.</li><li>Fixed: the password reset email was sent twice.</li></ul>'
+      format: content_format
+      summary: ''
+  field_branch:
+    -
+      value: 1.4.0
+  field_project:
+    -
+      entity: 57975573-aabb-5180-ad9f-340ebe5fe288
+  field_releasedate:
+    -
+      value: '2026-11-17'
+  field_releasestatus:
+    -
+      value: released
+  field_version:
+    -
+      value: 1.4.0

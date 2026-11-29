@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {  }
+name: Topics
+vid: teamtopic
+description: 'What the team talks about. The guide offers them as topics.'
+weight: 0
+new_revision: false

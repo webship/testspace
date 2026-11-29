@@ -1,0 +1,47 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 6a5dd90d-76b9-5871-8068-dbd97a53a2fd
+  bundle: project
+  default_langcode: en
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'Mobile app'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null
+  body:
+    -
+      value: "<p>The customer portal in the pocket: orders, invoices and notifications, for iOS and Android. It talks to the portal's API.</p>"
+      format: content_format
+      summary: ''
+  field_links:
+    -
+      uri: 'https://docs.example.com/mobile-app'
+      title: Documentation
+      options: {  }
+  field_repository:
+    -
+      uri: 'https://git.example.com/acme/mobile-app'
+      title: ''
+      options: {  }

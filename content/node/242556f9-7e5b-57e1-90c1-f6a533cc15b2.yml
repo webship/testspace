@@ -1,0 +1,55 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 242556f9-7e5b-57e1-90c1-f6a533cc15b2
+  bundle: defect
+  default_langcode: en
+  depends:
+    c4cd4c2a-93a4-5b00-ade7-2aafed616d1e: node
+    9875c55d-1bf0-5861-9541-3ec897bd051a: node
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'An expired one-time code is called a wrong code'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null
+  field_defectstatus:
+    -
+      value: open
+  field_release:
+    -
+      entity: c4cd4c2a-93a4-5b00-ade7-2aafed616d1e
+  field_scenario:
+    -
+      value: 'Sign in with an expired one-time code'
+  field_severity:
+    -
+      value: major
+  field_testrun:
+    -
+      entity: 9875c55d-1bf0-5861-9541-3ec897bd051a
+  body:
+    -
+      value: '<ol><li>Ask for a one-time code.</li><li>Wait eleven minutes.</li><li>Enter the code.</li></ol><p>Expected: "This code has expired", with a link to get a new one. Seen: "Wrong code".</p>'
+      format: content_format
+      summary: ''

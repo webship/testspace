@@ -1,0 +1,23 @@
+_meta:
+  version: '1.0'
+  entity_type: taxonomy_term
+  uuid: 8298dad7-e788-5e04-92b6-35b39e267ab3
+  bundle: teamtopic
+  default_langcode: en
+default:
+  status:
+    -
+      value: true
+  name:
+    -
+      value: Testing
+  weight:
+    -
+      value: 3
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null

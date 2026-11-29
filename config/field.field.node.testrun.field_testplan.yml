@@ -1,0 +1,27 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_testplan
+    - node.type.testplan
+    - node.type.testrun
+id: node.testrun.field_testplan
+field_name: field_testplan
+entity_type: node
+bundle: testrun
+label: 'Test plan'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      testplan: testplan
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

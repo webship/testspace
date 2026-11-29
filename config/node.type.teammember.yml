@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies: {  }
+name: 'Team member'
+type: teammember
+description: 'A person of the team. The guide knows each of them.'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

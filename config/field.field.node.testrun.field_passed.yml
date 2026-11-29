@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_passed
+    - node.type.testrun
+id: node.testrun.field_passed
+field_name: field_passed
+entity_type: node
+bundle: testrun
+label: Passed
+description: 'Scenarios that passed.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

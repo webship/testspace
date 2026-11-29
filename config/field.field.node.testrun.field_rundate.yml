@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_rundate
+    - node.type.testrun
+  module:
+    - datetime
+id: node.testrun.field_rundate
+field_name: field_rundate
+entity_type: node
+bundle: testrun
+label: 'Run on'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

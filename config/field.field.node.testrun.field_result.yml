@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_result
+    - node.type.testrun
+  module:
+    - options
+id: node.testrun.field_result
+field_name: field_result
+entity_type: node
+bundle: testrun
+label: Result
+description: ''
+required: true
+translatable: true
+default_value:
+  -
+    value: running
+default_value_callback: ''
+settings: {  }
+field_type: list_string

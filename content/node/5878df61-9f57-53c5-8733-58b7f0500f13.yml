@@ -1,0 +1,65 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 5878df61-9f57-53c5-8733-58b7f0500f13
+  bundle: testrun
+  default_langcode: en
+  depends:
+    a804600c-adf4-5491-8161-3c2ff0c57d80: node
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'Customer portal 1.4.0: release run'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null
+  body:
+    -
+      value: '<p>All green. One scenario skipped: the payment provider, tested by hand.</p>'
+      format: content_format
+      summary: ''
+  field_failed:
+    -
+      value: 0
+  field_passed:
+    -
+      value: 44
+  field_ranon:
+    -
+      value: Staging
+  field_release:
+    -
+      entity: a804600c-adf4-5491-8161-3c2ff0c57d80
+  field_report:
+    -
+      uri: 'https://reports.example.com/customer-portal/release/1.4.0/index.html'
+      title: 'webship-js report'
+      options: {  }
+  field_result:
+    -
+      value: passed
+  field_rundate:
+    -
+      value: '2026-11-16T21:00:00'
+  field_skipped:
+    -
+      value: 1

@@ -1,0 +1,75 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - display_builder.profile.default
+  module:
+    - ui_patterns
+id: testproductowner
+admin_label: 'Product owner'
+category: 'Test Space'
+frontend: false
+weight: -4
+profile: default
+sources:
+  -
+    node_id: testproductowner_layout
+    source_id: component
+    source:
+      component:
+        component_id: 'webdashboard:dashboard_two_one'
+        props:
+          reverse:
+            source_id: checkbox
+            source:
+              value: false
+        slots:
+          one:
+            sources:
+              -
+                node_id: testproductowner_welcome
+                source_id: block
+                source:
+                  plugin_id: 'webdashboard_item:welcome'
+                  'webdashboard_item:welcome':
+                    label: ''
+                    label_display: '0'
+          two:
+            sources:
+              -
+                node_id: testproductowner_add_content_menu
+                source_id: block
+                source:
+                  plugin_id: 'webdashboard_item:add_content_menu'
+                  'webdashboard_item:add_content_menu':
+                    label: Add
+                    label_display: visible
+          three:
+            sources:
+              -
+                node_id: testproductowner_spacereleases_embed_1
+                source_id: block
+                source:
+                  plugin_id: 'webdashboard_item:view_embed'
+                  'webdashboard_item:view_embed':
+                    label: Releases
+                    label_display: visible
+                    view: 'spacereleases:embed_1'
+              -
+                node_id: testproductowner_testruns_embed_1
+                source_id: block
+                source:
+                  plugin_id: 'webdashboard_item:view_embed'
+                  'webdashboard_item:view_embed':
+                    label: 'Latest test runs'
+                    label_display: visible
+                    view: 'testruns:embed_1'
+              -
+                node_id: testproductowner_testdefects_embed_1
+                source_id: block
+                source:
+                  plugin_id: 'webdashboard_item:view_embed'
+                  'webdashboard_item:view_embed':
+                    label: 'Open defects'
+                    label_display: visible
+                    view: 'testdefects:embed_1'

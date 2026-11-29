@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.testrun
+  module:
+    - text
+id: node.testrun.body
+field_name: body
+entity_type: node
+bundle: testrun
+label: 'Failed scenarios and notes'
+description: 'The names of the scenarios that failed and what was seen. The guide answers "Which scenarios failed last night?" from them.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

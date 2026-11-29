@@ -1,0 +1,51 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 57975573-aabb-5180-ad9f-340ebe5fe288
+  bundle: project
+  default_langcode: en
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'Customer portal'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null
+  body:
+    -
+      value: '<p>Where customers sign in, see their orders and invoices, and ask for support. A Drupal site with a small React front end for the order tracker.</p>'
+      format: content_format
+      summary: ''
+  field_links:
+    -
+      uri: 'https://portal.example.com'
+      title: 'Live site'
+      options: {  }
+    -
+      uri: 'https://docs.example.com/customer-portal'
+      title: Documentation
+      options: {  }
+  field_repository:
+    -
+      uri: 'https://git.example.com/acme/customer-portal'
+      title: ''
+      options: {  }

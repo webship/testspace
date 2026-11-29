@@ -1,0 +1,26 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_reportfile
+    - node.type.testrun
+  module:
+    - file
+id: node.testrun.field_reportfile
+field_name: field_reportfile
+entity_type: node
+bundle: testrun
+label: 'Report files'
+description: 'The webship-js report, its screenshots or its videos.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: 'reports/[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'html htm json xml pdf zip txt log png jpg jpeg webm mp4'
+  max_filesize: '50 MB'
+  description_field: true
+field_type: file

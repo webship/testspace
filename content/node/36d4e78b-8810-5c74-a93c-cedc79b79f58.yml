@@ -1,0 +1,55 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 36d4e78b-8810-5c74-a93c-cedc79b79f58
+  bundle: defect
+  default_langcode: en
+  depends:
+    c4cd4c2a-93a4-5b00-ade7-2aafed616d1e: node
+    9875c55d-1bf0-5861-9541-3ec897bd051a: node
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'Invoices lose their filter on page 2'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null
+  field_defectstatus:
+    -
+      value: fixed
+  field_release:
+    -
+      entity: c4cd4c2a-93a4-5b00-ade7-2aafed616d1e
+  field_scenario:
+    -
+      value: 'Invoices keep their filter on page 2'
+  field_severity:
+    -
+      value: major
+  field_testrun:
+    -
+      entity: 9875c55d-1bf0-5861-9541-3ec897bd051a
+  body:
+    -
+      value: '<ol><li>Filter the invoices by 2026.</li><li>Go to page 2.</li></ol><p>Expected: the invoices of 2026. Seen: all invoices. Fixed on the release branch, to verify in the next nightly run.</p>'
+      format: content_format
+      summary: ''

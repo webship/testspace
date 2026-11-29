@@ -1,0 +1,54 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: c4cd4c2a-93a4-5b00-ade7-2aafed616d1e
+  bundle: release
+  default_langcode: en
+  depends:
+    57975573-aabb-5180-ad9f-340ebe5fe288: node
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'Customer portal 1.5.0'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null
+  body:
+    -
+      value: '<ul><li>Sign in with a one-time code sent by email.</li><li>Support requests can carry attachments.</li><li>The dashboard loads the latest five orders first.</li><li>Fixed: the invoice list lost its filter after paging.</li></ul>'
+      format: content_format
+      summary: ''
+  field_branch:
+    -
+      value: release/1.5
+  field_project:
+    -
+      entity: 57975573-aabb-5180-ad9f-340ebe5fe288
+  field_releasedate:
+    -
+      value: '2026-12-08'
+  field_releasestatus:
+    -
+      value: testing
+  field_version:
+    -
+      value: 1.5.0

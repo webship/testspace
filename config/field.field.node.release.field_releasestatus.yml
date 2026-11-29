@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_releasestatus
+    - node.type.release
+  module:
+    - options
+id: node.release.field_releasestatus
+field_name: field_releasestatus
+entity_type: node
+bundle: release
+label: Status
+description: ''
+required: true
+translatable: true
+default_value:
+  -
+    value: planned
+default_value_callback: ''
+settings: {  }
+field_type: list_string

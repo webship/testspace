@@ -1,0 +1,51 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: b4fe29b1-c907-5903-87da-f3b7ee6de8d3
+  bundle: defect
+  default_langcode: en
+  depends:
+    a804600c-adf4-5491-8161-3c2ff0c57d80: node
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'The password reset email is sent twice'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null
+  field_defectstatus:
+    -
+      value: closed
+  field_release:
+    -
+      entity: a804600c-adf4-5491-8161-3c2ff0c57d80
+  field_scenario:
+    -
+      value: 'Reset a password'
+  field_severity:
+    -
+      value: minor
+  body:
+    -
+      value: '<p>Fixed and verified in 1.4.0.</p>'
+      format: content_format
+      summary: ''

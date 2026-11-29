@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_defectstatus
+    - node.type.defect
+  module:
+    - options
+id: node.defect.field_defectstatus
+field_name: field_defectstatus
+entity_type: node
+bundle: defect
+label: Status
+description: ''
+required: true
+translatable: true
+default_value:
+  -
+    value: open
+default_value_callback: ''
+settings: {  }
+field_type: list_string

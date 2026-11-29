@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_ranon
+    - node.type.testrun
+id: node.testrun.field_ranon
+field_name: field_ranon
+entity_type: node
+bundle: testrun
+label: 'Ran on'
+description: 'The environment or the pipeline, such as staging or the nightly run.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

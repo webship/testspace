@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_releasedate
+    - node.type.release
+  module:
+    - datetime
+id: node.release.field_releasedate
+field_name: field_releasedate
+entity_type: node
+bundle: release
+label: 'Release date'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

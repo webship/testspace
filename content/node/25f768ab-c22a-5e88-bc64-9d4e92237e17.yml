@@ -1,0 +1,46 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 25f768ab-c22a-5e88-bc64-9d4e92237e17
+  bundle: testplan
+  default_langcode: en
+  depends:
+    57975573-aabb-5180-ad9f-340ebe5fe288: node
+    c4cd4c2a-93a4-5b00-ade7-2aafed616d1e: node
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'Customer portal 1.5: regression'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null
+  body:
+    -
+      value: '<p>Every night on staging, with webship-js.</p><ul><li>Sign in: password, one-time code, password reset.</li><li>Orders: list, order tracker, details.</li><li>Invoices: list, filter, paging, PDF.</li><li>Support requests: send, attachments.</li></ul><p>Left out: the payment provider, which is tested by hand before each release.</p>'
+      format: content_format
+      summary: ''
+  field_project:
+    -
+      entity: 57975573-aabb-5180-ad9f-340ebe5fe288
+  field_release:
+    -
+      entity: c4cd4c2a-93a4-5b00-ade7-2aafed616d1e

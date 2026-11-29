@@ -1,0 +1,27 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_testrun
+    - node.type.defect
+    - node.type.testrun
+id: node.defect.field_testrun
+field_name: field_testrun
+entity_type: node
+bundle: defect
+label: 'Test run'
+description: 'The run that found it.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      testrun: testrun
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

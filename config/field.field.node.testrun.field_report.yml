@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_report
+    - node.type.testrun
+  module:
+    - link
+id: node.testrun.field_report
+field_name: field_report
+entity_type: node
+bundle: testrun
+label: Report
+description: 'The link to the webship-js report.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

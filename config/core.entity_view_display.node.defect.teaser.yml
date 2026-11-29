@@ -1,0 +1,61 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.defect.body
+    - field.field.node.defect.field_assignee
+    - field.field.node.defect.field_defectstatus
+    - field.field.node.defect.field_release
+    - field.field.node.defect.field_scenario
+    - field.field.node.defect.field_severity
+    - field.field.node.defect.field_testrun
+    - node.type.defect
+  module:
+    - options
+    - user
+id: node.defect.teaser
+targetEntityType: node
+bundle: defect
+mode: teaser
+content:
+  content_moderation_control:
+    settings: {  }
+    third_party_settings: {  }
+    weight: -20
+    region: content
+  field_defectstatus:
+    type: list_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_release:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_severity:
+    type: list_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_testrun:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  body: true
+  field_assignee: true
+  field_scenario: true
+  links: true

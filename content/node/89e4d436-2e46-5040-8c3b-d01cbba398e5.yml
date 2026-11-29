@@ -1,0 +1,69 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: 89e4d436-2e46-5040-8c3b-d01cbba398e5
+  bundle: testrun
+  default_langcode: en
+  depends:
+    c4cd4c2a-93a4-5b00-ade7-2aafed616d1e: node
+    25f768ab-c22a-5e88-bc64-9d4e92237e17: node
+default:
+  revision_uid:
+    -
+      target_id: 0
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 0
+  title:
+    -
+      value: 'Customer portal 1.5.0: nightly run 211'
+  promote:
+    -
+      value: false
+  sticky:
+    -
+      value: false
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      langcode: en
+      alias: null
+  body:
+    -
+      value: '<p>Five scenarios failed: the three of the next night, and two that a late deploy to staging broke for an hour.</p>'
+      format: content_format
+      summary: ''
+  field_failed:
+    -
+      value: 5
+  field_passed:
+    -
+      value: 43
+  field_ranon:
+    -
+      value: 'Staging, the nightly pipeline'
+  field_release:
+    -
+      entity: c4cd4c2a-93a4-5b00-ade7-2aafed616d1e
+  field_report:
+    -
+      uri: 'https://reports.example.com/customer-portal/nightly/2026-11-27/index.html'
+      title: 'webship-js report'
+      options: {  }
+  field_result:
+    -
+      value: failed
+  field_rundate:
+    -
+      value: '2026-11-27T22:00:00'
+  field_skipped:
+    -
+      value: 1
+  field_testplan:
+    -
+      entity: 25f768ab-c22a-5e88-bc64-9d4e92237e17

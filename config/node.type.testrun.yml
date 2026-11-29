@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies: {  }
+name: 'Test run'
+type: testrun
+description: 'One run of the tests on a release: its result, its counts and its report.'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

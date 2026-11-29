@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies: {  }
+name: Release
+type: release
+description: 'A version of a project: what changed in it, and when it goes out.'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_skipped
+    - node.type.testrun
+id: node.testrun.field_skipped
+field_name: field_skipped
+entity_type: node
+bundle: testrun
+label: Skipped
+description: 'Scenarios that did not run.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer
