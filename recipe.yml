@@ -62,11 +62,11 @@ config:
     avatar_space.settings:
       simpleConfigUpdate:
         top_toolbar: true
-        # Team members are private: the team, with "View private people", and
-        # the person themselves (through the account their profile links to)
-        # see a team member's profile. Clients and product owners do not.
-        private_people:
-          - teammember
+      # Team members are private: the team, with "View private people", and
+      # the person themselves (through the account their profile links to)
+      # see a team member's profile. Clients and product owners do not.
+      addPrivatePeople:
+        - teammember
     system.site:
       simpleConfigUpdate:
         # The front page is the dashboard of the person who is logged in.
