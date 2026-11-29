@@ -53,15 +53,12 @@ config:
     system.theme:
       simpleConfigUpdate:
         default: gin
-    # The Test Space colors, and the toolbar at the top: the left of the page
-    # is the guide's chat.
+    # The Test Space logo, colors and log-in page (Avatar Space), and the
+    # toolbar at the top: the left of the page is the guide's chat.
     gin.settings:
+      brandSpace: test
       simpleConfigUpdate:
         classic_toolbar: horizontal
-        preset_accent_color: custom
-        accent_color: '#9d174d'
-        preset_focus_color: custom
-        focus_color: '#831843'
     avatar_space.settings:
       simpleConfigUpdate:
         top_toolbar: true
