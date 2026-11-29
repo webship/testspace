@@ -1,0 +1,14 @@
+{
+    "name": "drupal/testspace",
+    "description": "A private home on the web for a QA team, with an avatar guide that answers from its test plans, runs and defects. A Drupal CMS site template.",
+    "type": "drupal-recipe",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://www.drupal.org/project/testspace",
+    "support": {
+        "issues": "https://git.drupalcode.org/project/testspace/-/work_items",
+        "source": "https://git.drupalcode.org/project/testspace"
+    },
+    "require": {
+        "drupal/core": "^11.4 || ^12"
+    }
+}
