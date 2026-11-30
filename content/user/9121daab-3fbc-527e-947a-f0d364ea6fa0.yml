@@ -1,0 +1,18 @@
+_meta:
+  version: '1.0'
+  entity_type: user
+  uuid: 9121daab-3fbc-527e-947a-f0d364ea6fa0
+  default_langcode: en
+default:
+  name:
+    - value: tomas.beran
+  mail:
+    - value: tomas.beran@example.com
+  init:
+    - value: tomas.beran@example.com
+  status:
+    - value: true
+  timezone:
+    - value: UTC
+  roles:
+    - target_id: testdeveloper

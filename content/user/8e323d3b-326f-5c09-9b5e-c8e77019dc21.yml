@@ -1,0 +1,18 @@
+_meta:
+  version: '1.0'
+  entity_type: user
+  uuid: 8e323d3b-326f-5c09-9b5e-c8e77019dc21
+  default_langcode: en
+default:
+  name:
+    - value: maya.lindqvist
+  mail:
+    - value: maya.lindqvist@example.com
+  init:
+    - value: maya.lindqvist@example.com
+  status:
+    - value: true
+  timezone:
+    - value: UTC
+  roles:
+    - target_id: productowner

@@ -4,36 +4,30 @@ _meta:
   uuid: 2489c3be-c9bc-5141-8a93-87b6fa10546a
   bundle: teammember
   default_langcode: en
+  depends:
+    9121daab-3fbc-527e-947a-f0d364ea6fa0: user
 default:
   revision_uid:
-    -
-      target_id: 0
+    - target_id: 0
   status:
-    -
-      value: true
+    - value: true
   uid:
-    -
-      target_id: 0
+    - target_id: 0
   title:
-    -
-      value: 'Tomas Beran'
+    - value: Tomas Beran
   promote:
-    -
-      value: false
+    - value: false
   sticky:
-    -
-      value: false
+    - value: false
   revision_translation_affected:
-    -
-      value: true
+    - value: true
   path:
-    -
-      langcode: en
+    - langcode: en
       alias: null
   field_about:
-    -
-      value: '<p>Works on the customer portal: sign-in, invoices and the API. Looks after the staging site.</p>'
+    - value: '<p>Works on the customer portal: sign-in, invoices and the API. Looks after the staging site.</p>'
       format: content_format
   field_jobtitle:
-    -
-      value: Developer
+    - value: Developer
+  field_account:
+    - entity: 9121daab-3fbc-527e-947a-f0d364ea6fa0

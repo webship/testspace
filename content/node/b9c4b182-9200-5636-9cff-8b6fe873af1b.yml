@@ -1,0 +1,32 @@
+_meta:
+  version: '1.0'
+  entity_type: node
+  uuid: b9c4b182-9200-5636-9cff-8b6fe873af1b
+  bundle: defect
+  default_langcode: en
+  depends:
+    c4cd4c2a-93a4-5b00-ade7-2aafed616d1e: node
+default:
+  revision_uid:
+    - target_id: 0
+  status:
+    - value: true
+  uid:
+    - target_id: 0
+  title:
+    - value: Checkout button hidden on small phones
+  promote:
+    - value: false
+  sticky:
+    - value: false
+  revision_translation_affected:
+    - value: true
+  body:
+    - value: <p>Checkout button hidden on small phones.</p>
+      format: content_format
+  field_release:
+    - entity: c4cd4c2a-93a4-5b00-ade7-2aafed616d1e
+  field_severity:
+    - value: major
+  field_defectstatus:
+    - value: open

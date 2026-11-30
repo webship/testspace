@@ -1,0 +1,18 @@
+_meta:
+  version: '1.0'
+  entity_type: user
+  uuid: 45edafaf-7c7a-5820-ab1f-67c4bb87b132
+  default_langcode: en
+default:
+  name:
+    - value: priya.raman
+  mail:
+    - value: priya.raman@example.com
+  init:
+    - value: priya.raman@example.com
+  status:
+    - value: true
+  timezone:
+    - value: UTC
+  roles:
+    - target_id: qalead

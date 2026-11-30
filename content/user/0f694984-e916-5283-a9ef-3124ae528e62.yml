@@ -1,0 +1,18 @@
+_meta:
+  version: '1.0'
+  entity_type: user
+  uuid: 0f694984-e916-5283-a9ef-3124ae528e62
+  default_langcode: en
+default:
+  name:
+    - value: jonas.keller
+  mail:
+    - value: jonas.keller@example.com
+  init:
+    - value: jonas.keller@example.com
+  status:
+    - value: true
+  timezone:
+    - value: UTC
+  roles:
+    - target_id: tester

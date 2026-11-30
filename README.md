@@ -39,6 +39,18 @@ it after they log in. Each list shows the most pressing items first, with a date
 - **Test developer**: My defects, Latest test runs, Releases, what they may add, Test plans, a welcome card.
 - **Product owner**: Releases, Latest test runs, Open defects, what they may add, a welcome card.
 
+## Demo content
+
+The template comes with a testing team to try it with: test plans, test runs with their results, and defects, for the same projects and releases as Dev Space. Its team is the same as Dev Space's, and their accounts are the same, so both spaces can share a site.
+
+Test users, with no password: log in as one with `drush uli NAME`, or set a
+password first. Delete them, or block them, before the site goes live.
+
+- Testers: `jonas.keller`
+- Product owners: `client.demo`, `maya.lindqvist`
+- QA lead: `priya.raman`
+- Developers: `aiko.mori`, `lucia.ferro`, `tomas.beran`
+
 ## Avatar Agent
 
 The space is built for the Avatar Agent of [AI Avatar](https://www.drupal.org/project/ai_avatar): people talk to the Test guide, hands free, and it does the work

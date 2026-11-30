@@ -1,0 +1,18 @@
+_meta:
+  version: '1.0'
+  entity_type: user
+  uuid: 55342414-d0e8-5f3b-92f3-0c7a36bf23f3
+  default_langcode: en
+default:
+  name:
+    - value: lucia.ferro
+  mail:
+    - value: lucia.ferro@example.com
+  init:
+    - value: lucia.ferro@example.com
+  status:
+    - value: true
+  timezone:
+    - value: UTC
+  roles:
+    - target_id: testdeveloper

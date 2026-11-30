@@ -1,0 +1,18 @@
+_meta:
+  version: '1.0'
+  entity_type: user
+  uuid: 1960f6c2-bd28-5506-9d22-cd9a495bc311
+  default_langcode: en
+default:
+  name:
+    - value: client.demo
+  mail:
+    - value: client.demo@example.com
+  init:
+    - value: client.demo@example.com
+  status:
+    - value: true
+  timezone:
+    - value: UTC
+  roles:
+    - target_id: productowner

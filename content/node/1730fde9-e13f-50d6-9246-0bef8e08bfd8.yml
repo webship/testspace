@@ -4,36 +4,30 @@ _meta:
   uuid: 1730fde9-e13f-50d6-9246-0bef8e08bfd8
   bundle: teammember
   default_langcode: en
+  depends:
+    8e323d3b-326f-5c09-9b5e-c8e77019dc21: user
 default:
   revision_uid:
-    -
-      target_id: 0
+    - target_id: 0
   status:
-    -
-      value: true
+    - value: true
   uid:
-    -
-      target_id: 0
+    - target_id: 0
   title:
-    -
-      value: 'Maya Lindqvist'
+    - value: Maya Lindqvist
   promote:
-    -
-      value: false
+    - value: false
   sticky:
-    -
-      value: false
+    - value: false
   revision_translation_affected:
-    -
-      value: true
+    - value: true
   path:
-    -
-      langcode: en
+    - langcode: en
       alias: null
   field_about:
-    -
-      value: '<p>Plans the releases and talks to the clients. Ask her what goes into a release and when.</p>'
+    - value: <p>Plans the releases and talks to the clients. Ask her what goes into a release and when.</p>
       format: content_format
   field_jobtitle:
-    -
-      value: 'Project lead'
+    - value: Project lead
+  field_account:
+    - entity: 8e323d3b-326f-5c09-9b5e-c8e77019dc21

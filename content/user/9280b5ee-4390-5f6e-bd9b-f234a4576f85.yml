@@ -1,0 +1,18 @@
+_meta:
+  version: '1.0'
+  entity_type: user
+  uuid: 9280b5ee-4390-5f6e-bd9b-f234a4576f85
+  default_langcode: en
+default:
+  name:
+    - value: aiko.mori
+  mail:
+    - value: aiko.mori@example.com
+  init:
+    - value: aiko.mori@example.com
+  status:
+    - value: true
+  timezone:
+    - value: UTC
+  roles:
+    - target_id: testdeveloper
