@@ -32,6 +32,11 @@ Each role has its dashboard, built with [Web Dashboard](https://www.drupal.org/p
 and Display Builder. The front page is the dashboard of the person who is logged in, and people land on
 it after they log in. Each list shows the most pressing items first, with a date, a person or a status, and a link to all of them. Change a dashboard in *Structure > Web Dashboards*.
 
+Every dashboard opens with the space at a glance, the *Space cards* of
+[Avatar Space](https://www.drupal.org/project/avatar_space): a card for each
+part of the space, with its icon, what it is for and how many of them the
+person may see, which opens the list.
+
 - **Administrator**: The space at a glance, what they may add, Quick tasks, a welcome card.
 - **Content editor**: The space at a glance, what they may add, a welcome card.
 - **QA lead**: Latest test runs, Open defects, Test plans, what they may add, Releases, a welcome card.
