@@ -4,20 +4,34 @@ dependencies:
   config:
     - display_builder.profile.default
   module:
+    - avatar_space
     - ui_patterns
 id: testtester
 admin_label: Tester
-category: 'Test Space'
+category: Test Space
 frontend: false
 weight: -8
 profile: default
 sources:
-  -
-    node_id: testtester_layout
+  - node_id: testtester_space_cards
+    source_id: block
+    source:
+      plugin_id: webdashboard_item:space_cards
+      webdashboard_item:space_cards:
+        label: ''
+        label_display: '0'
+        links:
+          project: /projects
+          release: /releases
+          defect: /defects
+          testplan: /test-plans
+          testrun: /test-runs
+          teammember: /team
+  - node_id: testtester_layout
     source_id: component
     source:
       component:
-        component_id: 'webdashboard:dashboard_two_one'
+        component_id: webdashboard:dashboard_two_one
         props:
           reverse:
             source_id: checkbox
@@ -26,59 +40,53 @@ sources:
         slots:
           one:
             sources:
-              -
-                node_id: testtester_welcome
+              - node_id: testtester_welcome
                 source_id: block
                 source:
-                  plugin_id: 'webdashboard_item:welcome'
-                  'webdashboard_item:welcome':
+                  plugin_id: webdashboard_item:welcome
+                  webdashboard_item:welcome:
                     label: ''
                     label_display: '0'
           two:
             sources:
-              -
-                node_id: testtester_add_content_menu
+              - node_id: testtester_add_content_menu
                 source_id: block
                 source:
-                  plugin_id: 'webdashboard_item:add_content_menu'
-                  'webdashboard_item:add_content_menu':
+                  plugin_id: webdashboard_item:add_content_menu
+                  webdashboard_item:add_content_menu:
                     label: Add
                     label_display: visible
-              -
-                node_id: testtester_testplans_embed_1
+              - node_id: testtester_testplans_embed_1
                 source_id: block
                 source:
-                  plugin_id: 'webdashboard_item:view_embed'
-                  'webdashboard_item:view_embed':
-                    label: 'Test plans'
+                  plugin_id: webdashboard_item:view_embed
+                  webdashboard_item:view_embed:
+                    label: Test plans
                     label_display: visible
-                    view: 'testplans:embed_1'
+                    view: testplans:embed_1
           three:
             sources:
-              -
-                node_id: testtester_testruns_embed_mine
+              - node_id: testtester_testruns_embed_mine
                 source_id: block
                 source:
-                  plugin_id: 'webdashboard_item:view_embed'
-                  'webdashboard_item:view_embed':
-                    label: 'My test runs'
+                  plugin_id: webdashboard_item:view_embed
+                  webdashboard_item:view_embed:
+                    label: My test runs
                     label_display: visible
-                    view: 'testruns:embed_mine'
-              -
-                node_id: testtester_testdefects_embed_1
+                    view: testruns:embed_mine
+              - node_id: testtester_testdefects_embed_1
                 source_id: block
                 source:
-                  plugin_id: 'webdashboard_item:view_embed'
-                  'webdashboard_item:view_embed':
-                    label: 'Open defects'
+                  plugin_id: webdashboard_item:view_embed
+                  webdashboard_item:view_embed:
+                    label: Open defects
                     label_display: visible
-                    view: 'testdefects:embed_1'
-              -
-                node_id: testtester_spacereleases_embed_1
+                    view: testdefects:embed_1
+              - node_id: testtester_spacereleases_embed_1
                 source_id: block
                 source:
-                  plugin_id: 'webdashboard_item:view_embed'
-                  'webdashboard_item:view_embed':
+                  plugin_id: webdashboard_item:view_embed
+                  webdashboard_item:view_embed:
                     label: Releases
                     label_display: visible
-                    view: 'spacereleases:embed_1'
+                    view: spacereleases:embed_1

@@ -4,20 +4,34 @@ dependencies:
   config:
     - display_builder.profile.default
   module:
+    - avatar_space
     - ui_patterns
 id: testqalead
-admin_label: 'QA lead'
-category: 'Test Space'
+admin_label: QA lead
+category: Test Space
 frontend: false
 weight: -10
 profile: default
 sources:
-  -
-    node_id: testqalead_layout
+  - node_id: testqalead_space_cards
+    source_id: block
+    source:
+      plugin_id: webdashboard_item:space_cards
+      webdashboard_item:space_cards:
+        label: ''
+        label_display: '0'
+        links:
+          project: /projects
+          release: /releases
+          defect: /defects
+          testplan: /test-plans
+          testrun: /test-runs
+          teammember: /team
+  - node_id: testqalead_layout
     source_id: component
     source:
       component:
-        component_id: 'webdashboard:dashboard_two_one'
+        component_id: webdashboard:dashboard_two_one
         props:
           reverse:
             source_id: checkbox
@@ -26,59 +40,53 @@ sources:
         slots:
           one:
             sources:
-              -
-                node_id: testqalead_welcome
+              - node_id: testqalead_welcome
                 source_id: block
                 source:
-                  plugin_id: 'webdashboard_item:welcome'
-                  'webdashboard_item:welcome':
+                  plugin_id: webdashboard_item:welcome
+                  webdashboard_item:welcome:
                     label: ''
                     label_display: '0'
           two:
             sources:
-              -
-                node_id: testqalead_add_content_menu
+              - node_id: testqalead_add_content_menu
                 source_id: block
                 source:
-                  plugin_id: 'webdashboard_item:add_content_menu'
-                  'webdashboard_item:add_content_menu':
+                  plugin_id: webdashboard_item:add_content_menu
+                  webdashboard_item:add_content_menu:
                     label: Add
                     label_display: visible
-              -
-                node_id: testqalead_spacereleases_embed_1
+              - node_id: testqalead_spacereleases_embed_1
                 source_id: block
                 source:
-                  plugin_id: 'webdashboard_item:view_embed'
-                  'webdashboard_item:view_embed':
+                  plugin_id: webdashboard_item:view_embed
+                  webdashboard_item:view_embed:
                     label: Releases
                     label_display: visible
-                    view: 'spacereleases:embed_1'
+                    view: spacereleases:embed_1
           three:
             sources:
-              -
-                node_id: testqalead_testruns_embed_1
+              - node_id: testqalead_testruns_embed_1
                 source_id: block
                 source:
-                  plugin_id: 'webdashboard_item:view_embed'
-                  'webdashboard_item:view_embed':
-                    label: 'Latest test runs'
+                  plugin_id: webdashboard_item:view_embed
+                  webdashboard_item:view_embed:
+                    label: Latest test runs
                     label_display: visible
-                    view: 'testruns:embed_1'
-              -
-                node_id: testqalead_testdefects_embed_1
+                    view: testruns:embed_1
+              - node_id: testqalead_testdefects_embed_1
                 source_id: block
                 source:
-                  plugin_id: 'webdashboard_item:view_embed'
-                  'webdashboard_item:view_embed':
-                    label: 'Open defects'
+                  plugin_id: webdashboard_item:view_embed
+                  webdashboard_item:view_embed:
+                    label: Open defects
                     label_display: visible
-                    view: 'testdefects:embed_1'
-              -
-                node_id: testqalead_testplans_embed_1
+                    view: testdefects:embed_1
+              - node_id: testqalead_testplans_embed_1
                 source_id: block
                 source:
-                  plugin_id: 'webdashboard_item:view_embed'
-                  'webdashboard_item:view_embed':
-                    label: 'Test plans'
+                  plugin_id: webdashboard_item:view_embed
+                  webdashboard_item:view_embed:
+                    label: Test plans
                     label_display: visible
-                    view: 'testplans:embed_1'
+                    view: testplans:embed_1
