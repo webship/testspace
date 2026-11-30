@@ -12,6 +12,67 @@ dependencies:
     - ai_avatar
 third_party_settings:
   ai_avatar:
+    actions:
+      -
+        id: start_run
+        label: 'Record a test run'
+        operation: create
+        bundle: testrun
+        roles:
+          - tester
+          - qalead
+        fields:
+          - body
+          - field_release
+          - field_testplan
+          - field_rundate
+          - field_result
+          - field_passed
+          - field_failed
+          - field_skipped
+          - field_report
+        user_field: ''
+      -
+        id: file_defect
+        label: 'File a defect'
+        operation: create
+        bundle: defect
+        roles:
+          - tester
+          - qalead
+          - testdeveloper
+        fields:
+          - body
+          - field_release
+          - field_testrun
+          - field_scenario
+          - field_severity
+        user_field: ''
+      -
+        id: update_defect
+        label: 'Move a defect on'
+        operation: update
+        bundle: defect
+        roles:
+          - testdeveloper
+          - qalead
+          - tester
+        fields:
+          - field_defectstatus
+          - field_assignee
+        user_field: ''
+      -
+        id: add_testplan
+        label: 'Write a test plan'
+        operation: create
+        bundle: testplan
+        roles:
+          - qalead
+        fields:
+          - body
+          - field_project
+          - field_release
+        user_field: ''
     speech:
       provider_model: elevenlabs__eleven_multilingual_v2
       voice: 'Rajab Natshah - Tech Explainer :: flyp4UeUiVSc0DghIDli'
