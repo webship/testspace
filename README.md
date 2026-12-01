@@ -183,17 +183,3 @@ Drupal CMS 2 (Drupal 11.4 or 12), [Drupal AI](https://www.drupal.org/project/ai)
 [Avatar](https://www.drupal.org/project/avatar), [AI Avatar](https://www.drupal.org/project/ai_avatar),
 [Avatar Space](https://www.drupal.org/project/avatar_space), [Web Dashboard](https://www.drupal.org/project/webdashboard)
 and [Display Builder](https://www.drupal.org/project/display_builder).
-
-## Tests
-
-The webship-js suite in `tests/` checks that people log in to use the space,
-that each role lands on its dashboard, that a release shows its test runs and defects, and that the chat answers (with the Echo
-test model of Drupal AI, from `tests/recipes/testspace_test`). Its `@connected` scenarios check the two spaces on one site: the CI pipeline applies Dev Space after Test Space and runs them. The CI pipeline builds
-a fresh Drupal CMS with this template and runs it; to run it on a local site,
-create an account for each role, set their passwords in the environment (see
-`cucumber.js` and `tests/README.md`), then:
-
-```bash
-yarn install
-LAUNCH_URL=https://example.ddev.site yarn test
-```
