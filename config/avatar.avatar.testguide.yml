@@ -103,6 +103,8 @@ abilities:
   memories: true
   memory_review: true
   memory_days: 180
+  board: true
+  browser: true
 knowledge:
   bundles:
     - testrun
