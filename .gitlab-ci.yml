@@ -33,8 +33,7 @@ variables:
   SKIP_TEST_ONLY_CHANGES: 1
   _CSPELL_IGNORE_PATHS: 'yarn.lock, content/**'
 
-# Twig 3.30.0 compiles core's drupal_escape filter into a call that fails on
-# every render; keep the CI build below it until a fixed release is out. The
+# The
 # modules of the space come from their 1.0.x branches until they have releases.
 .composer-base:
   before_script:
@@ -42,7 +41,6 @@ variables:
     - composer config repositories.avatar vcs https://git.drupalcode.org/project/avatar.git
     - composer config repositories.ai_avatar vcs https://git.drupalcode.org/project/ai_avatar.git
     - composer config repositories.avatar_space vcs https://git.drupalcode.org/project/avatar_space.git
-    - composer require --dev --no-update "twig/twig:<3.30"
   variables:
     YARN_RC_FILENAME: .yarnrc.core.yml
     YARN_NODE_LINKER: node-modules
@@ -100,7 +98,6 @@ variables:
     THREE_VERSION: "0.185.1"
     THREE_VRM_VERSION: "3.5.5"
     INSTALL_PROFILE: "drupal_cms_installer"
-    DRUSH_BIN: "$_BUILD_DIR/vendor/bin/drush"
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       when: on_success
@@ -142,7 +139,7 @@ variables:
     - if [ ! -f /tmp/devspace/recipe.yml ]; then rm -rf /tmp/devspace; git clone --depth 1 -b "$DEVSPACE_BRANCH" https://git.drupalcode.org/project/devspace.git /tmp/devspace; fi
     - composer config repositories.devspace '{"type":"path","url":"/tmp/devspace","options":{"symlink":false}}'
     - for p in avatar ai_avatar avatar_space; do git clone --depth 1 -b 1.0.x https://git.drupalcode.org/project/$p.git /tmp/$p; composer config repositories.$p '{"type":"path","url":"/tmp/'$p'","options":{"symlink":false}}'; done
-    - composer require "drupal/testspace:*@dev" "drupal/devspace:*@dev" "drupal/avatar:*@dev" "drupal/ai_avatar:*@dev" "drupal/avatar_space:*@dev" drush/drush "twig/twig:<3.30" --with-all-dependencies --no-interaction --no-progress
+    - composer require "drupal/testspace:*@dev" "drupal/devspace:*@dev" "drupal/avatar:*@dev" "drupal/ai_avatar:*@dev" "drupal/avatar_space:*@dev" drush/drush --with-all-dependencies --no-interaction --no-progress
     # The avatar's 3D libraries from the site itself, in /libraries: the
     # suite blocks requests to other hosts (CDNs too) to keep runs hermetic.
     - mkdir -p web/libraries/three web/libraries/three-vrm
@@ -155,30 +152,41 @@ variables:
     - service apache2 start
     - export SIMPLETEST_DB=mysql://$MYSQL_USER:$MYSQL_PASSWORD@database/$MYSQL_DATABASE
     # The Drupal CMS installer, with this site template.
-    - $DRUSH_BIN --root=$_BUILD_DIR/web site:install $INSTALL_PROFILE "installer_site_template_form.add_ons=testspace" --db-url=$SIMPLETEST_DB --account-name=webmaster --account-pass="$(openssl rand -hex 12)" --account-mail=webmaster@example.test --site-name="Test Space" -y | grep -viE "pass|/user/reset"
+    # Drush 15 gives its commands to Drupal's `dr`; take it whatever Drush the build resolved.
+    - composer --working-dir=$_BUILD_DIR require --dev --update-with-all-dependencies --no-interaction --no-progress "drush/drush:^15@RC"
+    # `dr install` prints the password of the first account: keep it out of the log.
+    - set -o pipefail && php $_BUILD_DIR/vendor/bin/dr install $INSTALL_PROFILE --site-name="Test Space" --password="$(openssl rand -hex 12)" -n | grep -viE "pass|/user/reset"
     # The accounts get random passwords, kept in this job's environment only:
     # the webmaster, an account without a role of the space, and one a role.
     - export WEBMASTER_USER=webmaster WEBMASTER_PASS=$(openssl rand -hex 12) AUTHENTICATED_USER_USER=authenticated_user AUTHENTICATED_USER_PASS=$(openssl rand -hex 12)
-    - $DRUSH_BIN --root=$_BUILD_DIR/web php:eval '$u = \Drupal\user\Entity\User::load(1); $u->setUsername("webmaster"); $u->setEmail("webmaster@example.test"); $u->setPassword(getenv("WEBMASTER_PASS")); $u->activate(); $u->save();'
-    - $DRUSH_BIN --root=$_BUILD_DIR/web user:create authenticated_user --mail=authenticated_user@example.test --password="$AUTHENTICATED_USER_PASS"
-    - for r in qalead tester testdeveloper productowner; do P=$(openssl rand -hex 12); export "$(echo $r | tr a-z A-Z)_USER=$r" "$(echo $r | tr a-z A-Z)_PASS=$P"; $DRUSH_BIN --root=$_BUILD_DIR/web user:create $r --mail=$r@example.test --password="$P"; $DRUSH_BIN --root=$_BUILD_DIR/web user:role:add $r $r; done
+    - php $_BUILD_DIR/vendor/bin/dr php:eval '$u = \Drupal\user\Entity\User::load(1); $u->setUsername("webmaster"); $u->setEmail("webmaster@example.test"); $u->setPassword(getenv("WEBMASTER_PASS")); $u->activate(); $u->save();'
+    - php $_BUILD_DIR/vendor/bin/dr user:create authenticated_user --mail=authenticated_user@example.test --password="$AUTHENTICATED_USER_PASS"
+    - for r in qalead tester testdeveloper productowner; do P=$(openssl rand -hex 12); export "$(echo $r | tr a-z A-Z)_USER=$r" "$(echo $r | tr a-z A-Z)_PASS=$P"; php $_BUILD_DIR/vendor/bin/dr user:create $r --mail=$r@example.test --password="$P"; php $_BUILD_DIR/vendor/bin/dr user:role:add $r $r; done
     # The Echo test provider lives in Drupal AI's test modules.
     - chmod u+w $_BUILD_DIR/web/sites/default/settings.php
     - echo "\$settings['extension_discovery_scan_tests'] = TRUE;" >> $_BUILD_DIR/web/sites/default/settings.php
-    - $DRUSH_BIN --root=$_BUILD_DIR/web recipe "$CI_PROJECT_DIR/tests/recipes/testspace_test" -y
-    - $DRUSH_BIN --root=$_BUILD_DIR/web cache:rebuild
+    - php $_BUILD_DIR/vendor/bin/dr recipe:apply "$CI_PROJECT_DIR/tests/recipes/testspace_test" -n
+    - php $_BUILD_DIR/vendor/bin/dr cache:rebuild
   script:
     - cd "$CI_PROJECT_DIR"
     - yarn test --tags "not @connected"
     # Dev Space on the same site, an account for each of its roles, and the
     # scenarios of the two spaces together.
-    - $DRUSH_BIN --root=$_BUILD_DIR/web recipe "$_BUILD_DIR/recipes/devspace" -y
+    - php $_BUILD_DIR/vendor/bin/dr recipe:apply "$_BUILD_DIR/recipes/devspace" -n
     # A second template brings the Navigation sidebar back: the spaces keep
     # the toolbar at the top, and the left of the page for the guide's chat.
-    - $DRUSH_BIN --root=$_BUILD_DIR/web pm:uninstall navigation -y
-    - for r in projectlead developer devtester devclient; do P=$(openssl rand -hex 12); export "$(echo $r | tr a-z A-Z)_USER=$r" "$(echo $r | tr a-z A-Z)_PASS=$P"; $DRUSH_BIN --root=$_BUILD_DIR/web user:create $r --mail=$r@example.test --password="$P"; $DRUSH_BIN --root=$_BUILD_DIR/web user:role:add $r $r; done
-    - $DRUSH_BIN --root=$_BUILD_DIR/web cache:rebuild
+    - php $_BUILD_DIR/vendor/bin/dr ex:uninstall navigation -n
+    - for r in projectlead developer devtester devclient; do P=$(openssl rand -hex 12); export "$(echo $r | tr a-z A-Z)_USER=$r" "$(echo $r | tr a-z A-Z)_PASS=$P"; php $_BUILD_DIR/vendor/bin/dr user:create $r --mail=$r@example.test --password="$P"; php $_BUILD_DIR/vendor/bin/dr user:role:add $r $r; done
+    - php $_BUILD_DIR/vendor/bin/dr cache:rebuild
+    # `dr install` builds a SQLite site: Apache must own its database file.
+    - chown -R www-data:www-data $_BUILD_DIR/web/sites
     - yarn test --tags "@connected"
 
 'functional-testing (Drupal CMS)':
   extends: .functional-testing
+
+# Up to Drupal 11.4 the CI templates kept deprecations from failing a test; from
+# 11.5 they fail it. Keep the earlier behaviour.
+phpunit:
+  variables:
+    _PHPUNIT_EXTRA: "--suppress-deprecations"
