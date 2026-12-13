@@ -21,7 +21,7 @@ content:
     weight: -20
     region: content
   field_about:
-    type: text_summary_or_trimmed
+    type: text_trimmed
     label: hidden
     settings:
       trim_length: 300

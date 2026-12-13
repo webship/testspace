@@ -37,7 +37,6 @@ default:
     -
       value: '<p>Every night on staging, with webship-js.</p><ul><li>Sign in: password, one-time code, password reset.</li><li>Orders: list, order tracker, details.</li><li>Invoices: list, filter, paging, PDF.</li><li>Support requests: send, attachments.</li></ul><p>Left out: the payment provider, which is tested by hand before each release.</p>'
       format: content_format
-      summary: ''
   field_project:
     -
       entity: 57975573-aabb-5180-ad9f-340ebe5fe288

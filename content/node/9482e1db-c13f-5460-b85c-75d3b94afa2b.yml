@@ -37,7 +37,6 @@ default:
     -
       value: '<p>Exploratory testing of the new home screen and the notifications, on two phones, as soon as the first build is out.</p>'
       format: content_format
-      summary: ''
   field_project:
     -
       entity: 6a5dd90d-76b9-5871-8068-dbd97a53a2fd

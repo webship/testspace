@@ -36,7 +36,6 @@ default:
     -
       value: '<ul><li>Invoices can be downloaded as PDF.</li><li>The order tracker shows the carrier and the expected day.</li><li>Fixed: the password reset email was sent twice.</li></ul>'
       format: content_format
-      summary: ''
   field_branch:
     -
       value: 1.4.0

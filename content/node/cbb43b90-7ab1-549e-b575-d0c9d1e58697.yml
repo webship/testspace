@@ -52,4 +52,3 @@ default:
     -
       value: '<ol><li>Open a support request.</li><li>Attach a file of 12 MB.</li></ol><p>Expected: a message that the limit is 10 MB. Seen: the file disappears, with no message.</p>'
       format: content_format
-      summary: ''

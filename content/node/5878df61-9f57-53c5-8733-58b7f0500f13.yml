@@ -36,7 +36,6 @@ default:
     -
       value: '<p>All green. One scenario skipped: the payment provider, tested by hand.</p>'
       format: content_format
-      summary: ''
   field_failed:
     -
       value: 0

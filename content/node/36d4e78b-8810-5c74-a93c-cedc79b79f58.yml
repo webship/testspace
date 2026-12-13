@@ -52,4 +52,3 @@ default:
     -
       value: '<ol><li>Filter the invoices by 2026.</li><li>Go to page 2.</li></ol><p>Expected: the invoices of 2026. Seen: all invoices. Fixed on the release branch, to verify in the next nightly run.</p>'
       format: content_format
-      summary: ''

@@ -36,7 +36,6 @@ default:
     -
       value: '<ul><li>A new home screen with the order tracker.</li><li>Notifications when an order ships.</li></ul>'
       format: content_format
-      summary: ''
   field_branch:
     -
       value: main

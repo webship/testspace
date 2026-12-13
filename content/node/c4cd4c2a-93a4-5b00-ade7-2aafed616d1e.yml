@@ -36,7 +36,6 @@ default:
     -
       value: '<ul><li>Sign in with a one-time code sent by email.</li><li>Support requests can carry attachments.</li><li>The dashboard loads the latest five orders first.</li><li>Fixed: the invoice list lost its filter after paging.</li></ul>'
       format: content_format
-      summary: ''
   field_branch:
     -
       value: release/1.5

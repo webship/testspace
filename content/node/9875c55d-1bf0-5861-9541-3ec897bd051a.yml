@@ -37,7 +37,6 @@ default:
     -
       value: '<p>Three scenarios failed:</p><ul><li><strong>Sign in with an expired one-time code</strong>: the page says "Wrong code", the scenario expects "This code has expired".</li><li><strong>Send a support request with a 12 MB attachment</strong>: the upload is refused without a message.</li><li><strong>Invoices keep their filter on page 2</strong>: the filter is lost after paging.</li></ul>'
       format: content_format
-      summary: ''
   field_failed:
     -
       value: 3

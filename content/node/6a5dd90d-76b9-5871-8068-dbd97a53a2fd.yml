@@ -34,7 +34,6 @@ default:
     -
       value: "<p>The customer portal in the pocket: orders, invoices and notifications, for iOS and Android. It talks to the portal's API.</p>"
       format: content_format
-      summary: ''
   field_links:
     -
       uri: 'https://docs.example.com/mobile-app'

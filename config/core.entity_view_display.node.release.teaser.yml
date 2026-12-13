@@ -21,7 +21,7 @@ bundle: release
 mode: teaser
 content:
   body:
-    type: text_summary_or_trimmed
+    type: text_trimmed
     label: above
     settings:
       trim_length: 300
