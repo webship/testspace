@@ -173,6 +173,12 @@ variables:
     - php $_BUILD_DIR/vendor/bin/dr cache:rebuild
     - php $_BUILD_DIR/vendor/bin/dr recipe:apply "$CI_PROJECT_DIR/tests/recipes/testspace_test" -n
     - php $_BUILD_DIR/vendor/bin/dr cache:rebuild
+    # `dr install` builds a SQLite site: Apache must own its database file.
+    - chown -R www-data:www-data $_BUILD_DIR/web/sites
+    # The first requests of a fresh site build its caches and can outlast the browser's 30 s:
+    # warm the site up before the suite.
+    - curl -sS -o /dev/null --max-time 300 http://localhost/
+    - curl -sS -o /dev/null --max-time 300 http://localhost/user/login
   script:
     - cd "$CI_PROJECT_DIR"
     - yarn test --tags "not @connected"
@@ -184,12 +190,8 @@ variables:
     - php $_BUILD_DIR/vendor/bin/dr ex:uninstall navigation --yes
     - for r in projectlead developer devtester devclient; do P=$(openssl rand -hex 12); export "$(echo $r | tr a-z A-Z)_USER=$r" "$(echo $r | tr a-z A-Z)_PASS=$P"; php $_BUILD_DIR/vendor/bin/dr user:create $r --mail=$r@example.test --password="$P"; php $_BUILD_DIR/vendor/bin/dr user:role:add $r $r; done
     - php $_BUILD_DIR/vendor/bin/dr cache:rebuild
-    # `dr install` builds a SQLite site: Apache must own its database file.
+    # Apache owns the site again after the changes above.
     - chown -R www-data:www-data $_BUILD_DIR/web/sites
-    # The first requests of a fresh site build its caches and can outlast the browser's 30 s:
-    # warm the site up before the suite.
-    - curl -sS -o /dev/null --max-time 300 http://localhost/
-    - curl -sS -o /dev/null --max-time 300 http://localhost/user/login
     - yarn test --tags "@connected"
 
 'functional-testing (Drupal CMS)':
