@@ -159,6 +159,8 @@ variables:
     # `dr install` takes no answers for the installer forms: apply the site template the
     # installer would have added.
     - php $_BUILD_DIR/vendor/bin/dr recipe:apply $_BUILD_DIR/recipes/testspace -n
+    # The installer rebuilds the content permissions at its end; a recipe applied after it does not.
+    - php $_BUILD_DIR/vendor/bin/dr php:eval '\Drupal::service(\Drupal\node\NodeAccessRebuild::class)->rebuild();'
     # The accounts get random passwords, kept in this job's environment only:
     # the webmaster, an account without a role of the space, and one a role.
     - export WEBMASTER_USER=webmaster WEBMASTER_PASS=$(openssl rand -hex 12) AUTHENTICATED_USER_USER=authenticated_user AUTHENTICATED_USER_PASS=$(openssl rand -hex 12)
