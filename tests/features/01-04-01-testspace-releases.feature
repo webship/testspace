@@ -7,7 +7,8 @@ Feature: The test runs and defects of a release in Test Space
     Given I am a logged in user with the "Tester" user
      When I go to "/releases"
       And I click "Customer portal 1.5.0"
-     Then I should see "Test runs and defects"
+     # The block of the release comes with the first, uncached render of the page.
+     Then eventually I should see "Test runs and defects" within 30 seconds
       And I should see "Customer portal 1.5.0: nightly run 212"
       And I should see "An expired one-time code is called a wrong code"
 
