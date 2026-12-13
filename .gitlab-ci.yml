@@ -173,6 +173,10 @@ variables:
     - php $_BUILD_DIR/vendor/bin/dr cache:rebuild
     - php $_BUILD_DIR/vendor/bin/dr recipe:apply "$CI_PROJECT_DIR/tests/recipes/testspace_test" -n
     - php $_BUILD_DIR/vendor/bin/dr cache:rebuild
+  # On a failure, show the last errors Drupal and Apache logged.
+  after_script:
+    - test "$CI_JOB_STATUS" = success || php $_BUILD_DIR/vendor/bin/dr watchdog:show --count=10 --severity=Error 2>&1 | tail -30
+    - test "$CI_JOB_STATUS" = success || tail -20 /var/log/apache2/*error*.log
   script:
     - cd "$CI_PROJECT_DIR"
     - yarn test --tags "not @connected"
