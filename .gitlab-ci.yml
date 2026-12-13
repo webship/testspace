@@ -168,6 +168,7 @@ variables:
     # The Echo test provider lives in Drupal AI's test modules.
     - chmod u+w $_BUILD_DIR/web/sites/default/settings.php
     - echo "\$settings['extension_discovery_scan_tests'] = TRUE;" >> $_BUILD_DIR/web/sites/default/settings.php
+    - php $_BUILD_DIR/vendor/bin/dr cache:rebuild
     - php $_BUILD_DIR/vendor/bin/dr recipe:apply "$CI_PROJECT_DIR/tests/recipes/testspace_test" -n
     - php $_BUILD_DIR/vendor/bin/dr cache:rebuild
   script:
