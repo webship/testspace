@@ -47,4 +47,4 @@ default:
   body:
     -
       value: '<p>Fixed and verified in 1.4.0.</p>'
-      format: content_format
+      format: basic_html

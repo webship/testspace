@@ -3,8 +3,7 @@
 The behaviour tests of Test Space: Gherkin features run by
 [webship-js](https://www.npmjs.com/package/webship-js) (Playwright and Cucumber)
 with the Drupal steps of
-[@webship-js/drupal-core-steps](https://www.npmjs.com/package/@webship-js/drupal-core-steps)
-and [@webship-js/drupal-cms-steps](https://www.npmjs.com/package/@webship-js/drupal-cms-steps).
+[@webship-js/drupal-core-steps](https://www.npmjs.com/package/@webship-js/drupal-core-steps).
 `cucumber.js` in the project root holds the configuration.
 
 | Folder | What it holds |
@@ -16,16 +15,17 @@ and [@webship-js/drupal-cms-steps](https://www.npmjs.com/package/@webship-js/dru
 
 ## From nothing to a green run
 
-### 1. A Drupal CMS site with Test Space, in DDEV
+### 1. A Drupal core site with Test Space, in DDEV
 
 ```bash
 mkdir testspace-site && cd testspace-site
-ddev config --project-type=drupal --docroot=web
+ddev config --project-type=drupal11 --docroot=web
 ddev start
-ddev composer create-project drupal/cms
+ddev composer create-project drupal/recommended-project
 ddev composer config minimum-stability dev
-ddev composer require drupal/testspace:1.0.x-dev
-ddev drush site:install drupal_cms_installer installer_site_template_form.add_ons=testspace --account-name=webmaster -y
+ddev composer config prefer-stable true
+ddev composer require drupal/testspace:1.0.x-dev drush/drush
+ddev drush site:install ../recipes/testspace --account-name=webmaster -y
 ```
 
 ### 2. The test accounts
@@ -83,5 +83,5 @@ ddev drush user:create devclient --mail=devclient@example.test --password="$DEVC
 LAUNCH_URL=https://testspace-site.ddev.site yarn test --tags "@connected"
 ```
 
-CI does the same on a fresh Drupal CMS: see `functional-testing (Drupal CMS)`
+CI does the same on a fresh Drupal core: see `functional-testing (Drupal core)`
 in `.gitlab-ci.yml`.

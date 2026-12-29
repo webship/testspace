@@ -2,7 +2,8 @@
 
 A private home on the web for a QA team: its test plans, test runs and defects, by project and release, and Test guide, an avatar that answers from them and helps with the day's testing.
 
-A Drupal CMS site template of the Avatar Space family. It works on its own,
+A Drupal site template of the Avatar Space family, for Drupal core and the
+[Website](https://www.drupal.org/project/website) project template. It works on its own,
 and together with [Dev Space](https://www.drupal.org/project/devspace) on one site.
 
 ## What it gives you
@@ -88,14 +89,9 @@ Test Space and [Dev Space](https://www.drupal.org/project/devspace) install on t
 
 ```bash
 composer require drupal/testspace:1.0.x-dev drupal/devspace:1.0.x-dev
-drush site:install drupal_cms_installer installer_site_template_form.add_ons=testspace
+drush site:install ../recipes/testspace
 drush recipe ../recipes/devspace
-drush pm:uninstall navigation
 ```
-
-Applying a second template brings the Navigation sidebar back; the last line
-removes it again, so the toolbar is at the top and the left of the page stays
-free for the guide's chat.
 
 A test run is what a webship-js report becomes on the site: the
 [Webship Workspace](https://github.com/webship/workspace) runs the suites, and
@@ -108,25 +104,41 @@ do not apply it to the same site.
 
 Team members are private (Avatar Space): the team and the person themselves see a team member's profile, product owners do not, and the Test guide talks about the team's people only with the team. Keep passwords, keys and tokens out of test runs and report files: the Test guide reads them. The space is private: people who are not signed in are asked to sign in. Everyone logs in to use the space, its
 avatar and its AI: the chat is shown only to the people of the space.
-
-The guide is how the space works, so its chat loads without asking: the
-template sets the chat's consent service (Klaro, "Deepchat") as required. What
-people say to the guide goes to the AI provider the site chooses; say so in
-the site's privacy policy, or set the service back to optional under
-*Configuration > User interface > Klaro*.
+What people say to the guide goes to the AI provider the site chooses; say so
+in the site's privacy policy.
 
 ## Install
 
-With the Drupal CMS installer: choose **Test Space** among the site templates.
-Or with Drush, on a Drupal CMS codebase. Until its modules have stable releases, the
-template comes from its development release, and Drupal CMS takes development
-releases (`prefer-stable` keeps the rest stable):
+Test Space installs on Drupal core, or on the [Website](https://www.drupal.org/project/website)
+project template (`drupal/website`); it can also be chosen in the Drupal CMS
+installer. Until its
+modules have stable releases, the template comes from its development release,
+so the project takes development releases (`prefer-stable` keeps the rest
+stable).
+
+On Drupal core:
 
 ```bash
+composer create-project drupal/recommended-project my-space
+cd my-space
 composer config minimum-stability dev
-composer require drupal/testspace:1.0.x-dev
-drush site:install drupal_cms_installer installer_site_template_form.add_ons=testspace
+composer config prefer-stable true
+composer require drupal/testspace:1.0.x-dev drush/drush
+vendor/bin/drush site:install ../recipes/testspace
 ```
+
+On Website, choose **Test Space** among the site templates of the Webship
+installer, or install it from the command line:
+
+```bash
+composer create-project drupal/website my-space
+cd my-space
+composer require drupal/testspace:1.0.x-dev
+vendor/bin/drush site:install webship installer_site_template_form.add_ons=testspace
+```
+
+On Drupal core, the recipe path of `site:install` is relative to the Drupal
+root (`web/`).
 
 The site opens in Gin, front and back, in the colors of Test Space, with
 the toolbar at the top and the Test guide's chat docked on the left of every
@@ -151,14 +163,12 @@ at *Structure » Avatars*). It is a careful, friendly colleague. **AI Ask**: it 
 ## AI providers
 
 The guide's chat needs one chat provider of Drupal AI. The template brings
-[Drupal CMS AI](https://www.drupal.org/project/drupal_cms_ai) (AI agents, the
-AI dashboard, alt text, and the choice of amazee.ai, OpenAI or Anthropic as
-the provider when the site is installed), and these with Composer, installed
-or not, so pick one under *Extend* (or `drush en <module>`), add its key under
-*Configuration > System > Keys*, and choose its models under
+these with Composer, and installs none of them, so pick one under
+*Extend* (or `drush en <module>`), add its key under *Configuration > System >
+Keys*, and choose its models under
 *Configuration > AI > AI Default Settings*:
 
-- amazee.io (`ai_provider_amazeeio`), the Drupal CMS default
+- amazee.io (`ai_provider_amazeeio`)
 - Anthropic (`ai_provider_anthropic`)
 - OpenAI (`ai_provider_openai`)
 - Google Gemini (`gemini_provider`)
@@ -179,7 +189,8 @@ settings.
 
 ## Requirements
 
-Drupal CMS 2 (Drupal 11.4 or 12), [Drupal AI](https://www.drupal.org/project/ai),
+Drupal core 11.4 or 12, or the [Website](https://www.drupal.org/project/website) project template;
+[Drupal AI](https://www.drupal.org/project/ai),
 [Avatar](https://www.drupal.org/project/avatar), [AI Avatar](https://www.drupal.org/project/ai_avatar),
 [Avatar Space](https://www.drupal.org/project/avatar_space), [Web Dashboard](https://www.drupal.org/project/webdashboard)
 and [Display Builder](https://www.drupal.org/project/display_builder).

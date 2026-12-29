@@ -36,7 +36,7 @@ default:
   body:
     -
       value: '<p>Five scenarios failed: the three of the next night, and two that a late deploy to staging broke for an hour.</p>'
-      format: content_format
+      format: basic_html
   field_failed:
     -
       value: 5

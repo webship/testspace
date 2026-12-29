@@ -23,7 +23,7 @@ default:
     - value: true
   body:
     - value: <p>Checkout button hidden on small phones.</p>
-      format: content_format
+      format: basic_html
   field_release:
     - entity: c4cd4c2a-93a4-5b00-ade7-2aafed616d1e
   field_severity:

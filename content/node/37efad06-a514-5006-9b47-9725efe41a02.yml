@@ -26,7 +26,7 @@ default:
       alias: null
   field_about:
     - value: <p>Runs the nightly tests, reads the reports and files the defects.</p>
-      format: content_format
+      format: basic_html
   field_jobtitle:
     - value: Tester
   field_account:

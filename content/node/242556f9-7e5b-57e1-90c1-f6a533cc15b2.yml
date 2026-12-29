@@ -51,4 +51,4 @@ default:
   body:
     -
       value: '<ol><li>Ask for a one-time code.</li><li>Wait eleven minutes.</li><li>Enter the code.</li></ol><p>Expected: "This code has expired", with a link to get a new one. Seen: "Wrong code".</p>'
-      format: content_format
+      format: basic_html
