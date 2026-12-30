@@ -49,7 +49,7 @@ person may see, which opens the list.
 
 The template comes with a testing team to try it with: test plans, test runs with their results, and defects, for the same projects and releases as Dev Space. Its team is the same as Dev Space's, and their accounts are the same, so both spaces can share a site.
 
-Test users, with no password: log in as one with `drush uli NAME`, or set a
+Test users, with no password: log in as one with `vendor/bin/dr user:login --name=NAME`, or set a
 password first. Delete them, or block them, before the site goes live.
 
 - Testers: `jonas.keller`
@@ -85,12 +85,13 @@ Test Space and [Dev Space](https://www.drupal.org/project/devspace) install on t
 - a **Release**'s page lists its test runs and defects for the developers too, under what changed;
 - the Dev Space dashboards list the latest **test runs and defects**;
 - a **Ticket** of Dev Space can name the test run or the defect it comes from;
-- each person gets the guide of their role: the Test guide for the Test Space roles, the Dev guide for the Dev Space roles. Give a person the roles of one space: two chat panels do not fit on one page. Administrators get the guide of the template applied last.
+- each person gets the guide of their role: the Test guide for the Test Space roles, the Dev guide for the Dev Space roles. Give a person the roles of one space: two chat panels do not fit on one page. Administrators get one guide.
 
 ```bash
 composer require drupal/testspace:1.0.x-dev drupal/devspace:1.0.x-dev
-drush site:install ../recipes/testspace
-drush recipe ../recipes/devspace
+# On a site installed with the Minimal profile (see Install):
+vendor/bin/dr recipe:apply ../recipes/testspace
+vendor/bin/dr recipe:apply ../recipes/devspace
 ```
 
 A test run is what a webship-js report becomes on the site: the
@@ -109,7 +110,7 @@ in the site's privacy policy.
 
 ## Install
 
-Test Space installs on Drupal core, or on the [Website](https://www.drupal.org/project/website)
+Test Space installs on Drupal core 11.5 or 12, or on the [Website](https://www.drupal.org/project/website)
 project template (`drupal/website`); it can also be chosen in the Drupal CMS
 installer. Until its
 modules have stable releases, the template comes from its development release,
@@ -123,8 +124,25 @@ composer create-project drupal/recommended-project my-space
 cd my-space
 composer config minimum-stability dev
 composer config prefer-stable true
-composer require drupal/testspace:1.0.x-dev drush/drush
-vendor/bin/drush site:install ../recipes/testspace
+composer require drupal/testspace:1.0.x-dev
+```
+
+On Drupal 12, some contrib modules of the space have no Drupal 12 release
+yet: take them as the Website project template does, with Composer Drupal
+Lenient and Webship Patches, before the `composer require` above:
+
+```bash
+composer config --json extra.drupal-lenient.allowed-list '["drupal/ai_provider_anthropic","drupal/ai_provider_openai","drupal/field_group","drupal/gemini_provider","drupal/grok","drupal/smart_trim","drupal/webform"]'
+composer require mglaman/composer-drupal-lenient webship/patches
+```
+
+Then install Drupal with the Minimal profile (in the browser, or on Drupal
+11.5 with Drush 13: `composer require drush/drush:^13` and
+`vendor/bin/drush site:install minimal`) and apply the template with
+Drupal's own command line:
+
+```bash
+vendor/bin/dr recipe:apply ../recipes/testspace
 ```
 
 On Website, choose **Test Space** among the site templates of the Webship
@@ -137,12 +155,11 @@ composer require drupal/testspace:1.0.x-dev
 vendor/bin/drush site:install webship installer_site_template_form.add_ons=testspace
 ```
 
-On Drupal core, the recipe path of `site:install` is relative to the Drupal
-root (`web/`).
+The recipe path of `recipe:apply` is relative to the Drupal root (`web/`).
 
-The site opens in Gin, front and back, in the colors of Test Space, with
-the toolbar at the top and the Test guide's chat docked on the left of every
-page (on a phone, in the page).
+The site opens in Default Admin, Drupal core's administration theme, front
+and back, in the colors of Test Space, with the Navigation sidebar and the Test guide's chat docked beside it on
+every page (on a phone, in the page).
 
 ## The Test guide
 
@@ -164,7 +181,7 @@ at *Structure » Avatars*). It is a careful, friendly colleague. **AI Ask**: it 
 
 The guide's chat needs one chat provider of Drupal AI. The template brings
 these with Composer, and installs none of them, so pick one under
-*Extend* (or `drush en <module>`), add its key under *Configuration > System >
+*Extend* (or `vendor/bin/dr ex:install <module>`), add its key under *Configuration > System >
 Keys*, and choose its models under
 *Configuration > AI > AI Default Settings*:
 
@@ -189,7 +206,7 @@ settings.
 
 ## Requirements
 
-Drupal core 11.4 or 12, or the [Website](https://www.drupal.org/project/website) project template;
+Drupal core 11.5 or 12, or the [Website](https://www.drupal.org/project/website) project template;
 [Drupal AI](https://www.drupal.org/project/ai),
 [Avatar](https://www.drupal.org/project/avatar), [AI Avatar](https://www.drupal.org/project/ai_avatar),
 [Avatar Space](https://www.drupal.org/project/avatar_space), [Web Dashboard](https://www.drupal.org/project/webdashboard)

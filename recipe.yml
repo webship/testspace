@@ -39,9 +39,10 @@ install:
   # The dashboards, built with Display Builder.
   - display_builder
   - webdashboard
-  - toolbar
-  # Gin, the theme of the whole space, and its log-in page.
-  - gin
+  # Navigation, the administration sidebar, Default Admin, the theme of the
+  # whole space, and Gin Login for its log-in page.
+  - navigation
+  - default_admin
   - gin_login
   # The consent settings of the guide's chat.
 config:
@@ -55,20 +56,17 @@ config:
     display_builder:
       - display_builder.profile.default
   actions:
-    # The administration theme, Gin, is the theme of the whole space.
+    # Default Admin, Drupal core's administration theme, is the theme of the
+    # whole space.
     system.theme:
       simpleConfigUpdate:
-        default: gin
-        admin: gin
-    # The Test Space logo, colors and log-in page (Avatar Space), and the
-    # toolbar at the top: the left of the page is the guide's chat.
-    gin.settings:
+        default: default_admin
+        admin: default_admin
+    # The Test Space logo, colors and log-in page (Avatar Space): Default
+    # Admin in the space's colors, Navigation with its logo.
+    default_admin.settings:
       brandSpace: test
-      simpleConfigUpdate:
-        classic_toolbar: horizontal
     avatar_space.settings:
-      simpleConfigUpdate:
-        top_toolbar: true
       # Team members are private: the team, with "View private people", and
       # the person themselves (through the account their profile links to)
       # see a team member's profile. Clients and product owners do not.
@@ -117,7 +115,7 @@ config:
         - 'use avatar cameras'
         - 'access deepchat api'
         - 'access content overview'
-        - 'access toolbar'
+        - 'access navigation'
         - 'view private people'
         - 'manage avatar memories'
         - 'create project content'
@@ -154,7 +152,7 @@ config:
         - 'use avatar cameras'
         - 'access deepchat api'
         - 'access content overview'
-        - 'access toolbar'
+        - 'access navigation'
         - 'view private people'
         - 'manage avatar memories'
         - 'create testrun content'
@@ -173,7 +171,7 @@ config:
         - 'use avatar cameras'
         - 'access deepchat api'
         - 'access content overview'
-        - 'access toolbar'
+        - 'access navigation'
         - 'view private people'
         - 'manage avatar memories'
         - 'create testplan content'

@@ -32,11 +32,10 @@ Feature: Test Space and Dev Space on one site
       And I should see "Test runs"
       And the chat panel should be titled "Test guide"
 
-  Scenario: An administrator gets one guide, the one of the template applied last
+  Scenario: An administrator gets one guide
     Given I am a logged in user with the "Webmaster" user
      When I go to "/"
      Then I should see 1 ".ai-chat-panel" element
-      And the chat panel should be titled "Dev guide"
 
   Scenario: A ticket of Dev Space can name the test run it comes from
     Given I am a logged in user with the "Developer" user

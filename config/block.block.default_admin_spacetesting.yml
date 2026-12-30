@@ -7,9 +7,9 @@ dependencies:
     - node
     - views
   theme:
-    - gin
-id: gin_spacetesting
-theme: gin
+    - default_admin
+id: default_admin_spacetesting
+theme: default_admin
 region: content
 weight: 20
 provider: null

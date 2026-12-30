@@ -24,8 +24,11 @@ ddev start
 ddev composer create-project drupal/recommended-project
 ddev composer config minimum-stability dev
 ddev composer config prefer-stable true
-ddev composer require drupal/testspace:1.0.x-dev drush/drush
-ddev drush site:install ../recipes/testspace --account-name=webmaster -y
+ddev composer require drupal/testspace:1.0.x-dev
+# Drupal 11.5: ddev composer require drush/drush:^13, then
+ddev drush site:install minimal --account-name=webmaster -y
+# (Drupal 12: install with the Minimal profile in the browser.)
+ddev exec vendor/bin/dr recipe:apply ../recipes/testspace
 ```
 
 ### 2. The test accounts
@@ -37,12 +40,12 @@ role. Choose the passwords and keep them in your environment only:
 
 ```bash
 export WEBMASTER_PASS='…' AUTHENTICATED_USER_PASS='…' QALEAD_PASS='…' TESTER_PASS='…' TESTDEVELOPER_PASS='…' PRODUCTOWNER_PASS='…'
-ddev drush user:password webmaster "$WEBMASTER_PASS"
-ddev drush user:create authenticated_user --mail=authenticated_user@example.test --password="$AUTHENTICATED_USER_PASS"
-ddev drush user:create qalead --mail=qalead@example.test --password="$QALEAD_PASS" && ddev drush user:role:add qalead qalead
-ddev drush user:create tester --mail=tester@example.test --password="$TESTER_PASS" && ddev drush user:role:add tester tester
-ddev drush user:create testdeveloper --mail=testdeveloper@example.test --password="$TESTDEVELOPER_PASS" && ddev drush user:role:add testdeveloper testdeveloper
-ddev drush user:create productowner --mail=productowner@example.test --password="$PRODUCTOWNER_PASS" && ddev drush user:role:add productowner productowner
+ddev exec vendor/bin/dr user:password webmaster "$WEBMASTER_PASS"
+ddev exec vendor/bin/dr user:create authenticated_user --mail=authenticated_user@example.test --password="$AUTHENTICATED_USER_PASS"
+ddev exec vendor/bin/dr user:create qalead --mail=qalead@example.test --password="$QALEAD_PASS" && ddev exec vendor/bin/dr user:role:add qalead qalead
+ddev exec vendor/bin/dr user:create tester --mail=tester@example.test --password="$TESTER_PASS" && ddev exec vendor/bin/dr user:role:add tester tester
+ddev exec vendor/bin/dr user:create testdeveloper --mail=testdeveloper@example.test --password="$TESTDEVELOPER_PASS" && ddev exec vendor/bin/dr user:role:add testdeveloper testdeveloper
+ddev exec vendor/bin/dr user:create productowner --mail=productowner@example.test --password="$PRODUCTOWNER_PASS" && ddev exec vendor/bin/dr user:role:add productowner productowner
 ```
 
 Then the test fixtures, so the chat answers without a real AI model (the Echo
@@ -50,7 +53,7 @@ provider is in Drupal AI's test modules: set
 `$settings['extension_discovery_scan_tests'] = TRUE;` in `settings.php`):
 
 ```bash
-ddev drush recipe ../recipes/testspace/tests/recipes/testspace_test -y
+ddev exec vendor/bin/dr recipe:apply ../recipes/testspace/tests/recipes/testspace_test
 ```
 
 ### 3. Run the suite
@@ -73,15 +76,14 @@ roles, and run them:
 
 ```bash
 ddev composer require drupal/devspace:1.0.x-dev
-ddev drush recipe ../recipes/devspace -y
-ddev drush pm:uninstall navigation -y
+ddev exec vendor/bin/dr recipe:apply ../recipes/devspace
 export PROJECTLEAD_PASS='…' DEVELOPER_PASS='…' DEVTESTER_PASS='…' DEVCLIENT_PASS='…'
-ddev drush user:create projectlead --mail=projectlead@example.test --password="$PROJECTLEAD_PASS" && ddev drush user:role:add projectlead projectlead
-ddev drush user:create developer --mail=developer@example.test --password="$DEVELOPER_PASS" && ddev drush user:role:add developer developer
-ddev drush user:create devtester --mail=devtester@example.test --password="$DEVTESTER_PASS" && ddev drush user:role:add devtester devtester
-ddev drush user:create devclient --mail=devclient@example.test --password="$DEVCLIENT_PASS" && ddev drush user:role:add devclient devclient
+ddev exec vendor/bin/dr user:create projectlead --mail=projectlead@example.test --password="$PROJECTLEAD_PASS" && ddev exec vendor/bin/dr user:role:add projectlead projectlead
+ddev exec vendor/bin/dr user:create developer --mail=developer@example.test --password="$DEVELOPER_PASS" && ddev exec vendor/bin/dr user:role:add developer developer
+ddev exec vendor/bin/dr user:create devtester --mail=devtester@example.test --password="$DEVTESTER_PASS" && ddev exec vendor/bin/dr user:role:add devtester devtester
+ddev exec vendor/bin/dr user:create devclient --mail=devclient@example.test --password="$DEVCLIENT_PASS" && ddev exec vendor/bin/dr user:role:add devclient devclient
 LAUNCH_URL=https://testspace-site.ddev.site yarn test --tags "@connected"
 ```
 
-CI does the same on a fresh Drupal core: see `functional-testing (Drupal core)`
+CI does the same on a fresh Drupal 12 and 11.5: see `functional-testing (Drupal 12)`
 in `.gitlab-ci.yml`.
